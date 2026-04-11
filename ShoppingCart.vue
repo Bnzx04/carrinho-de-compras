@@ -1,32 +1,50 @@
 <template>
-    <div>
-      <h2>Carrinho de Compras</h2>
-  
-  
-      <button @click="addProduct">Adicionar ao carrinho</button>
-  
-  
-      <p>Total de itens: {{ $store.getters.cartItemCount }}</p>
-    </div>
-  </template>
-  
-  
-  <script>
-  export default {
-    name: 'ShoppingCart',
-  
-  
-    methods: {
-      addProduct() {
-        const product = {
-          id: 1,
-          name: 'Notebook',
-          price: 3500
-        };
-  
-  
-        this.$store.dispatch('addToCart', product);
-      }
+  <div>
+    <h2>Carrinho de Compras</h2>
+
+
+    <button @click="addProduct({ id: 1, name: 'Notebook', price: 3500 })">
+      Adicionar Notebook
+    </button>
+
+
+    <button @click="addProduct({ id: 2, name: 'Mouse', price: 100 })">
+      Adicionar Mouse
+    </button>
+
+    
+
+    <button @click="addProduct({ id: 3, name: 'Teclado', price: 200 })">
+      Adicionar Teclado
+    </button>
+
+
+    <p>Total em R$: {{ $store.getters.cartTotalPrice }}</p>
+
+    <ul>
+      <li v-for="(item, index) in $store.state.cart" :key="index">
+        {{ item.name }} - R$ {{ item.price }}
+
+        <button @click="$store.dispatch('removeFromCart', index)">
+            Remover
+        </button>
+      </li>
+    </ul>
+
+  </div>
+</template>
+
+
+<script>
+export default {
+  name: 'ShoppingCart',
+
+
+  methods: {
+    addProduct(product) {
+      this.$store.dispatch('addToCart', product);
     }
   }
-  </script>
+
+  }
+</script>
